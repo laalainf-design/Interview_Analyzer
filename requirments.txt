@@ -1,6 +1,6 @@
 streamlit
 groq
-python_dotenv
+python-dotenv
 fastapi
 uvicorn
 requests
