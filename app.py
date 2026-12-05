@@ -1,12 +1,30 @@
 import os
+import threading
+import time
 
+import uvicorn
 import requests
 import streamlit as st
 from dotenv import load_dotenv
 
 load_dotenv()
 st.set_page_config(page_title="Interview Analyzer", page_icon="🎤")
+@st.cache_resource
+def start_backend():
+    """Run the FastAPI backend in a background thread, only once."""
+    if not os.getenv("GROQ_API_KEY"):
+        os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
 
+    from chat import app as api
+
+    server = uvicorn.Server(uvicorn.Config(api, host="127.0.0.1", port=8000))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    while thread.is_alive() and not server.started:
+        time.sleep(0.1)
+
+
+start_backend()
 
 def get_api_url():
     url = os.getenv("API_URL")
