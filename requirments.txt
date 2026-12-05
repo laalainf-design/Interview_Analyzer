@@ -1,0 +1,6 @@
+python-dotenv
+streamlit
+groq
+fastapi
+uvicorn
+requests
