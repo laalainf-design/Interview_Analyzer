@@ -69,10 +69,8 @@ Example request body for `/reply`:
 
 ## Deployment
 
-**Backend (Render)**
-- Build command: `pip install -r requirements.txt`
-- Start command: `uvicorn chat:app --host 0.0.0.0 --port $PORT`
-- Environment variable: `GROQ_API_KEY`
+**Backend 
+"Deployed on Streamlit Community Cloud; FastAPI runs inside the app."
 
 **Frontend (Streamlit Community Cloud)**
 - Main file: `app.py`
